@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuitarShop | Guitarras Premium</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <meta name="description" content="A melhor loja para comprar guitarras elétricas e acústicas premium.">
+</head>
+
+<body>
+    <!-- Link para salto de conteúdo (Acessibilidade por teclado) -->
+    <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo principal</a>
+
+    <!-- Landmark: Header -->
+    <header class="site-header">
+        <div class="container header-flex">
+            <div class="logo">GuitarShop</div>
+
+            <!-- Landmark: Nav -->
+            <nav aria-label="Navegação Principal">
+                <!-- Botão com aria-expanded e aria-label para iconografia -->
+                <button id="menu-toggle" class="btn-icon" aria-expanded="false" aria-label="Abrir menu de navegação">
+                    ☰
+                </button>
+                <ul id="menu-principal" class="nav-links">
+                    <li><a href="#guitarras">Guitarras</a></li>
+                    <li><a href="#acessorios">Acessórios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Landmark: Main -->
+    <main id="conteudo-principal">
+
+        <!-- Secção Hero com imagens otimizadas e art direction -->
+       <!-- Secção Hero com o Banner Heavy Metal -->
+<section class="hero">
+    <picture>
+        <source srcset="./guitarshop_hero_banner_heavymetal.png" media="(max-width: 768px)">
+        <source srcset="./guitarshop_hero_banner_heavymetal.png" media="(min-width: 769px)">
+        
+    </picture>
+    <!-- O texto e o botão já fazem parte da imagem gerada, evitando a sobreposição -->
+</section>
+
+        <!-- Agrupamento lógico com section e article -->
+        <section id="guitarras" class="container section-padding" aria-labelledby="titulo-guitarras">
+            <h2 id="titulo-guitarras">Guitarras em Destaque</h2>
+
+            <div class="grid-produtos">
+                <article class="card-produto">
+                    <!-- loading="lazy" para desempenho -->
+                    <img src="./guitarra_fender_player_ii_modified_stratocaster_rw_1_20260130153240_b2a5efa2c5fc.webp"
+                        alt="Guitarra elétrica Stratocaster vermelha" loading="lazy" class="produto-img">
+                    <div class="produto-info">
+                        <h3>Stratocaster Clássica</h3>
+                        <p class="preco">€ 1.250,00</p>
+                        <button class="btn btn-primary btn-comprar"
+                            aria-label="Comprar Stratocaster Clássica">Comprar</button>
+                    </div>
+                </article>
+
+                <article class="card-produto">
+                    <img src="./guitarra_elet_gibson_les_paul_studio_cherry_burst_655_1_0e36747635eb478d77075a7929619c1a.webp" alt="Guitarra elétrica Les Paul Sunburst" loading="lazy"
+                        class="produto-img">
+                    <div class="produto-info">
+                        <h3>Les Paul Standard</h3>
+                        <p class="preco">€ 2.100,00</p>
+                        <button class="btn btn-primary btn-comprar"
+                            aria-label="Comprar Les Paul Standard">Comprar</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section id="acessorios" class="container section-padding" aria-labelledby="titulo-acessorios">
+            <h2 id="titulo-acessorios">Acessórios</h2>
+
+            <div class="grid-produtos">
+                <article class="card-produto">
+                    <!-- loading="lazy" para desempenho -->
+                    <img src="./3452356a96.webp"
+                        alt="Cabo de Guitarra P10" loading="lazy" class="produto-img">
+                    <div class="produto-info">
+                        <h3>Cabo de Guitarra P10</h3>
+                        <p class="preco">€ 70,00</p>
+                        <button class="btn btn-primary btn-comprar"
+                            aria-label="Comprar Cabo de Guitarra P10">Comprar</button>
+                    </div>
+                </article>
+
+                <article class="card-produto">
+                    <img src="./kit-gen-rico-guitarra-bag-super-luxo---correia---afinador---palhetas-0lawtll54o.webp" alt="Kit Guitarra" loading="lazy"
+                        class="produto-img">
+                    <div class="produto-info">
+                        <h3>Kit Guitarra</h3>
+                        <p class="preco">€ 150,00</p>
+                        <button class="btn btn-primary btn-comprar"
+                            aria-label="Comprar Les Paul Standard">Comprar</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacto" class="container section-padding">
+            <h2>Subscreva a nossa Newsletter</h2>
+            <form action="#" method="POST" class="form-contacto" novalidate>
+                <div class="form-group">
+                    <label for="email">Endereço de E-mail <span aria-hidden="true">*</span></label>
+                    <!-- Inputs com validação WAI-ARIA -->
+                    <input type="email" id="email" name="email" aria-required="true" aria-describedby="email-erro">
+                    <span id="email-erro" class="mensagem-erro" aria-live="polite"></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Subscrever</button>
+            </form>
+        </section>
+    </main>
+    
+
+    <!-- Landmark: Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 GuitarShop. Todos os direitos reservados.</p>
+            <p><a href="https://www.linkedin.com/in/walter-lavorat/" target="_blank" rel="noopener noreferrer">Desenvido por Walter Lavorat</a></p>
+        </div>
+    </footer>
+
+    <!-- Janela Modal Oculta por Defeito -->
+    <!-- Contenção de foco (role="dialog") e aria-labelledby -->
+    <div id="modal-compra" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-content">
+            <h2 id="modal-titulo">Adicionado ao Carrinho</h2>
+            <p>A sua guitarra foi adicionada com sucesso. Pretende finalizar a compra?</p>
+            <div class="modal-actions">
+                <button id="fechar-modal" class="btn btn-secundario">Continuar a Comprar</button>
+                <button class="btn btn-primary">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script leve para simular interações WAI-ARIA -->
+    <script>
+        // Lógica do Menu Aria-Expanded
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuPrincipal = document.getElementById('menu-principal');
+
+        menuToggle.addEventListener('click', () => {
+            const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', !isExpanded);
+            menuPrincipal.classList.toggle('ativo');
+        });
+
+        // Lógica do Modal Focus Trap e Abertura
+        const modal = document.getElementById('modal-compra');
+        const fecharModal = document.getElementById('fechar-modal');
+        const botoesComprar = document.querySelectorAll('.btn-comprar');
+        let ultimoFoco;
+
+        botoesComprar.forEach(btn => {
+            btn.addEventListener('click', () => {
+                ultimoFoco = document.activeElement; // Guarda o foco anterior
+                modal.removeAttribute('hidden');
+                fecharModal.focus(); // Move o foco para dentro do modal
+            });
+        });
+
+        fecharModal.addEventListener('click', () => {
+            modal.setAttribute('hidden', '');
+            if (ultimoFoco) ultimoFoco.focus(); // Devolve o foco ao botão original
+        });
+    </script>
+    <!-- Contentor para o Zoom de Imagem por Clique -->
+<div id="zoom-modal" class="imagem-modal" aria-hidden="true">
+    <img id="zoom-modal-img" src="" alt="Imagem ampliada do produto">
+</div>
+
+
+</body>
+
+</html>

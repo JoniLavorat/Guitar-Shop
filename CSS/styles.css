@@ -1,0 +1,345 @@
+/* Variáveis CSS para gestão de cores adaptáveis (Dark Mode Ready) e alto contraste */
+:root {
+    --bg-color: #F8F9FA; /* Fundo Cinza Muito Claro */
+    --text-color: #1A1A1A; /* Texto Quase Preto - Rácio > 15:1 */
+    --primary-color: #0056B3; /* Azul Escuro para CTAs - Rácio > 7:1 */
+    --primary-hover: #004494;
+    --error-color: #B30000; /* Vermelho Escuro - Rácio > 6:1 */
+    --white: #FFFFFF;
+}
+
+/* Preferência do sistema operativo por Dark Mode */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #121212;
+        --text-color: #E0E0E0;
+        --primary-color: #3399FF; /* Azul mais claro para destacar no fundo escuro */
+        --primary-hover: #66B2FF;
+    }
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Utilitários */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.section-padding {
+    padding: 4rem 0;
+}
+
+/* Acessibilidade: Skip Link (oculto visualmente até receber foco) */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 8px;
+    z-index: 100;
+    transition: top 0.2s;
+}
+.skip-link:focus {
+    top: 0;
+}
+
+/* Acessibilidade: Estado Focus Visível (Outline) para utilizadores de teclado */
+*:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Header & Navegação */
+.site-header {
+    background-color: var(--bg-color);
+    border-bottom: 1px solid #ccc;
+    padding: 1rem 0;
+}
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+}
+.btn-icon {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    /* Adicione a imagem de fundo aqui */
+    background: #000 url('./Code_Generated_Image.png') center/cover no-repeat;
+}
+.hero-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    color: var(--white);
+    padding: 20px;
+}
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* Botões */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+/* Card do produto com contenção limpa */
+.card-produto {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-bottom: 4px solid var(--primary-color);
+    overflow: hidden; /* Mantém a imagem contida dentro do cartão de forma limpa */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Elevação suave do cartão inteiro ao passar o rato */
+.card-produto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(209, 17, 17, 0.25);
+    border-color: #444;
+}
+/* --- Modal de Zoom por Clique --- */
+.imagem-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(10, 10, 10, 0.7); /* Fundo escuro mas translúcido (não sólido) */
+    backdrop-filter: blur(5px); /* Efeito de desfoque elegante no fundo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    cursor: zoom-out;
+}
+
+/* Estado ativo do modal (quando aberto por clique) */
+.imagem-modal.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Imagem ampliada a ocupar exatamente 50% da viewport */
+.imagem-modal img {
+    width: 50vw;       /* Ocupa exatamente 50% da largura da tela */
+    height: 50vh;      /* Ocupa exatamente 50% da altura da tela */
+    object-fit: contain;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    background-color: rgba(20, 20, 20, 0.8); /* Translúcido por trás da foto */
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.imagem-modal.ativo img {
+    transform: scale(1);
+}
+
+/* Cursor interativo nas imagens dos produtos para indicar que são clicáveis */
+.produto-img {
+    cursor: zoom-in;
+}
+
+
+/* Imagem com zoom subtil e elegante */
+.produto-img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    background-color: #000;
+    filter: contrast(110%);
+    transition: transform 0.5s ease; /* Transição suave e gradual */
+}
+
+/* Zoom subtil (aumenta apenas 5%) mantendo-se perfeitamente no sítio */
+.card-produto:hover .produto-img {
+    transform: scale(1.05); 
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white); /* Rácio de contraste garantido */
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+.btn-secundario {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 2px solid var(--text-color);
+}
+
+/* Grid de Produtos */
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 2rem;
+}
+.card-produto {
+    background-color: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+/* Adaptação de card para dark mode */
+@media (prefers-color-scheme: dark) {
+    .card-produto { background-color: #1E1E1E; }
+}
+.produto-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    /* Imagens estáticas devem ter placeholder de cor */
+    background-color: #ccc; 
+}
+.produto-info {
+    padding: 20px;
+}
+.preco {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* Formulários */
+.form-contacto {
+    max-width: 500px;
+    margin-top: 2rem;
+}
+.form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+label {
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+input[aria-invalid="true"] {
+    border-color: var(--error-color);
+}
+.mensagem-erro {
+    color: var(--error-color);
+    font-size: 0.875rem;
+    margin-top: 5px;
+}
+
+/* Modal (Focus Trap) */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal-overlay[hidden] {
+    display: none;
+}
+.modal-content {
+    background: var(--bg-color);
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+}
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-end;
+}
+
+/* Responsivo Mobile */
+@media (max-width: 768px) {
+    .btn-icon { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; left: 0; right: 0;
+        background-color: var(--bg-color);
+        padding: 20px;
+        border-bottom: 1px solid #ccc;
+    }
+    .nav-links.ativo { display: flex; }
+}
+
+/* Rodapé */
+.site-footer {
+    text-align: center;
+    padding: 2rem 0;
+    background-color: #222;
+    color: var(--white);
+    margin-top: 2rem;
+}
