@@ -143,36 +143,7 @@
     </div>
 
     <!-- Script leve para simular interações WAI-ARIA -->
-    <script>
-        // Lógica do Menu Aria-Expanded
-        const menuToggle = document.getElementById('menu-toggle');
-        const menuPrincipal = document.getElementById('menu-principal');
-
-        menuToggle.addEventListener('click', () => {
-            const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-            menuToggle.setAttribute('aria-expanded', !isExpanded);
-            menuPrincipal.classList.toggle('ativo');
-        });
-
-        // Lógica do Modal Focus Trap e Abertura
-        const modal = document.getElementById('modal-compra');
-        const fecharModal = document.getElementById('fechar-modal');
-        const botoesComprar = document.querySelectorAll('.btn-comprar');
-        let ultimoFoco;
-
-        botoesComprar.forEach(btn => {
-            btn.addEventListener('click', () => {
-                ultimoFoco = document.activeElement; // Guarda o foco anterior
-                modal.removeAttribute('hidden');
-                fecharModal.focus(); // Move o foco para dentro do modal
-            });
-        });
-
-        fecharModal.addEventListener('click', () => {
-            modal.setAttribute('hidden', '');
-            if (ultimoFoco) ultimoFoco.focus(); // Devolve o foco ao botão original
-        });
-    </script>
+    
     <!-- Contentor para o Zoom de Imagem por Clique -->
 <div id="zoom-modal" class="imagem-modal" aria-hidden="true">
     <img id="zoom-modal-img" src="" alt="Imagem ampliada do produto">
@@ -180,6 +151,8 @@
 
 
     <script src="../JS/guitar.js" defer></script>
+    <script src="../JS/guitar.js" defer></script>
+    <script src="../JS/app.js" defer></script>
 </body>
 
 </html>
