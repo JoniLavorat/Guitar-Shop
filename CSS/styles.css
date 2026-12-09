@@ -108,7 +108,7 @@ body {
     text-align: center;
     overflow: hidden;
     /* Adicione a imagem de fundo aqui */
-    background: #000 url('./Code_Generated_Image.png') center/cover no-repeat;
+    background: #000 url('../images/Code_Generated_Image.png') center/cover no-repeat;
 }
 .hero-img {
     position: absolute;
